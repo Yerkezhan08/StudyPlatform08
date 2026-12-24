@@ -26,4 +26,20 @@ public class CourseService {
 
         return completed;
     }
+
+    public int getProgressPercent() {
+    if (lessons.isEmpty()) {
+        return 0;
+    }
+
+    int completedCount = 0;
+
+    for (Lesson lesson : lessons) {
+        if (lesson.isCompleted()) {
+            completedCount++;
+        }
+    }
+
+    return completedCount * 100 / lessons.size();
+}
 }
